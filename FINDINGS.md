@@ -30,9 +30,9 @@ Stack: `@copilotkit/react-core`/`runtime` 1.90.2 (npm latest, CI 2026-11-29), `@
 - **Result:** the agent says "Here is the United flight from SFO to JFK for $289." and the card renders empty. Re-checked 2026-11-12: card shows only "Flight Details", "1-stop · economy", blank TOTAL and "Book flight".
 
 ### [Surfaces](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/surfaces)
-**#87 The agent calls `render_ui` but nothing renders, neither in the page target nor in the chat.**
-- **Doc:** `<GenerativeUISurface id="featured" ui={shopUI} ... fallback={<ProductRow products={products} />} />`.
-- **Result:** console `[CopilotKit] The agent called the tool "render_ui", and no renderer is registered for it`; the featured row keeps its fallback, the chat shows an empty assistant message. Same on the doc's own runtime shape (re-checked 2026-11-12, see #42).
+**#87 The agent never fills the featured surface: the row keeps its fallback and the run fails.**
+- **Doc:** `<GenerativeUISurface id="featured" ui={shopUI} ... fallback={<ProductRow products={products} />} />`, with the quickstart's Antigravity agent (`model="gemini-2.5-flash"`; the page gives no Antigravity agent setup of its own).
+- **Result:** the featured row keeps the fallback items and a red "Agent run failed" toast appears. The agent calls the harness's built-in `search_web` / `generate_image` tools instead of `render_ui`, then the run ends with `AntigravityExecutionError ... Error 400, Message: Multimodal function responses are not supported for this model., Status: INVALID_ARGUMENT` (the doc's `gemini-2.5-flash` answered, no model fallback). CI 2026-11-29 (CopilotKit 1.90.2): the take and 4/4 probes the same; the same 400 as #89. Before that (2026-11-12 to 11-27) the run reached `render_ui` with "no renderer is registered for it" and nothing rendered.
 
 ### [Catalogs](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/catalogs)
 **#89 No Antigravity agent setup on the page (same as Components and surfaces); with the existing Antigravity agent no catalog component renders.**

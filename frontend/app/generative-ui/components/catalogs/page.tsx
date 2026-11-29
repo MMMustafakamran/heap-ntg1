@@ -1,5 +1,5 @@
 "use client";
-// HARNESS: route wrapper. Doc's provider line ("Then give it to the provider") + agentId="antigravity_agent" on CopilotChat (the page never names the Antigravity agent) + a CopilotChat to talk to it.
+// CHANGED: route wrapper (wiring, not doc code). Doc's provider line ("Then give it to the provider") + agentId="antigravity_agent" on CopilotChat (the page never names the Antigravity agent) + a CopilotChat to talk to it.
 import { CopilotChat, CopilotKitProvider } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { shopUI } from "./catalog";

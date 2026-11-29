@@ -21,11 +21,11 @@
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The featured row should get filled by the agent, but uh, nothing renders, not on the page and not in the chat."
+   "text": "Moving on to the demo. The featured row should get filled by the agent, but uh, it just keeps the stand-in items, and the run fails with an agent run failed error."
   },
   {
    "at": "notepad",
-   "text": "So basically, the agent calls render UI, but no renderer is registered for it, and the catalog file was never on the page."
+   "text": "So basically, the agent never renders into the surface, the run just errors out, and the catalog file was never on the page either."
   },
   {
    "at": "+",

@@ -872,7 +872,7 @@
     88
    ],
    "notes": [
-    "Issue: the agent calls render_ui but nothing renders, in the page or the chat."
+    "Issue: the agent never fills the featured row; the run fails with Agent run failed."
    ],
    "block": null,
    "links": [
@@ -895,13 +895,14 @@
     "evidence": [
      {
       "text": "fallback={<ProductRow products={products} />}",
-      "caption": "render_ui has no renderer (FINDINGS.md #87)"
+      "caption": "the agent never fills this surface (FINDINGS.md #87)"
      }
     ],
     "note": [
      "surfaces page says the agent fills the featured products row",
-     "agent calls render_ui but nothing renders, not in the page target and not in the chat",
-     "console says no renderer is registered for render_ui",
+     "asked for products there but the row just keeps the stand in items",
+     "the agent never renders into the surface,the run errors out with agent run failed",
+     "same thing on the catalogs page,with the antigravity agent nothing gets rendered",
      "page imports ./catalog shopui but never shows it, i copied it from the catalogs page"
     ]
    }

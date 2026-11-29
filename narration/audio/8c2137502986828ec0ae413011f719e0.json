@@ -1,0 +1,9 @@
+{
+ "text": "Moving on to the demo. The featured row should get filled by the agent, but uh, it just keeps the stand-in items, and the run fails with an agent run failed error.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 10.82,
+ "file": "8c2137502986828ec0ae413011f719e0.mp3",
+ "clip": "ANTIGRAVITY-react-28-Surfaces",
+ "at": "demo"
+}
