@@ -1,6 +1,6 @@
 # Antigravity-react: CopilotKit docs QA (Google Antigravity, React)
 
-QA harness for the CopilotKit docs at https://docs.copilotkit.ai/google-antigravity. Every doc page gets a route in a real Next.js app with the doc's snippets pasted **verbatim**, backed by the doc's Python Antigravity agents, and a screen-recorded clip shows what happens when a user follows the page. Where the docs break, the clip shows the break and the defect is listed in [FINDINGS.md](FINDINGS.md). Nothing here fixes a doc defect; the only allowed edits are marked `HARNESS` (rules: `.qa/instructions/QA-RULES.md`).
+QA harness for the CopilotKit docs at https://docs.copilotkit.ai/google-antigravity. Every doc page gets a route in a real Next.js app with the doc's snippets pasted **verbatim**, backed by the doc's Python Antigravity agents, and a screen-recorded clip shows what happens when a user follows the page. Where the docs break, the clip shows the break and the defect is listed in [FINDINGS.md](FINDINGS.md). Nothing here fixes a doc defect; the only allowed edits are marked `HARNESS` (rules: `.qa/rules/CORE.md`, HARNESS edits in `.qa/rules/packs/build.md`).
 
 Status: recorded 2026-11-04, findings logged. **The clips need re-recording** (the old recorder drew red outlines on the page). 15 pages tracked in [assignment.json](assignment.json), 14 reachable (✅ 10 · ⚠️ 1 · ❌ 3), 12 clips, all on Loom. Current report: [report/status.html](report/status.html).
 
@@ -75,10 +75,10 @@ Then the local review flow in `qa-kit/README.md` ("Downloading a run").
 
 ## How to review and report
 
-- **A clip**: it should go doc → IDE (verbatim code) → demo, and for ❌/⚠️ also evidence (the faulty doc text drag-selected) → Notepad note. Nothing may be injected on the page. Full rubric: `.qa/instructions/REVIEW.md`.
+- **A clip**: it should go doc → IDE (verbatim code) → demo, and for ❌/⚠️ also evidence (the faulty doc text drag-selected) → Notepad note. Nothing may be injected on the page. Full rubric: `.qa/rules/packs/review.md`.
 - **A status**: ✅ works as documented, ⚠️ main feature works with a minor defect, ❌ main feature doesn't work as documented. If in doubt, ❌.
 - **A finding**: propose it after the daily review; it is added to `FINDINGS.md` only after the owner approves. Format: QA-RULES section 5.
-- **A narration script**: the owner reads the script for every new finding before its audio is generated (`.qa/instructions/VOICE.md`).
+- **A narration script**: the owner reads the script for every new finding before its audio is generated (`.qa/rules/packs/voice.md`).
 - **The report**: edit `assignment.json` (schema: `.qa/report/SCHEMA.md`), then rebuild. Don't hand-edit the HTML. Rows use the team doc's older Antigravity `status` style (`report.style`).
 
   ```sh

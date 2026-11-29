@@ -3,7 +3,7 @@ import { waitForAgentResponseCompletion } from '../core/actions';
 import { sleep } from '../core/overlays/cursor';
 import { mark } from '../core/timeline';
 import { SELECTORS } from '../config/selectors.config';
-import { glideClick, glideTo } from './glide-click';
+import { glideClick, glideTo } from '../core/glide-click';
 /**
  * Voice: the demo uses the real mic. The take's browser plays `fakeMicWav` (pages config) as its
  * microphone (Chromium fake-media flags); click Transcribe, let the prompt play, click Finish, the

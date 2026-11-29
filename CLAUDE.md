@@ -1,26 +1,36 @@
-# Antigravity-react
+# heap-ntg1: Google Antigravity + react
 
-Docs QA harness for CopilotKit + Google Antigravity, React: https://docs.copilotkit.ai/google-antigravity. One route per doc page, doc code verbatim, one clip per page. The goal is to show doc defects; fixes that hide one are banned. Overview, layout and pipeline: [README.md](README.md).
+<!-- GENERATED from registry.json by 2-shared/qa-kit/registry.py. Do not edit: change the registry entry. -->
+
+Docs QA harness for CopilotKit + Google Antigravity (react): https://docs.copilotkit.ai/google-antigravity. One route per doc page, doc code verbatim, one clip per page. The goal is to show doc defects; fixes that hide one are banned. Overview: [README.md](README.md).
 
 ## Rules
 
-`.qa/` is the vendored copy of the shared tooling and rules (filled by the sync script; never edit it here).
+`.qa/` is the vendored copy of the shared tooling and rules (written by the sync script; never edit it here). Only the core is always loaded; open the pack for the job at hand.
 
-@.qa/instructions/QA-RULES.md
-@.qa/instructions/AUTORECORDER.md
-@.qa/instructions/VOICE.md
-@.qa/instructions/REVIEW.md
-@.qa/instructions/REPORT.md
+@.qa/rules/CORE.md
+
+- Building or changing a page, probing, findings: [.qa/rules/packs/build.md](.qa/rules/packs/build.md)
+- Recorder actions, evidence, Notepad note: [.qa/rules/packs/clip.md](.qa/rules/packs/clip.md)
+- Narration: [.qa/rules/packs/voice.md](.qa/rules/packs/voice.md)
+- Doc drift and versions: [.qa/rules/packs/drift.md](.qa/rules/packs/drift.md)
+- Report rows: [.qa/rules/packs/report.md](.qa/rules/packs/report.md)
+- Reviewing clips: [.qa/rules/packs/review.md](.qa/rules/packs/review.md)
 
 ## This repo
 
-- Ports: frontend **3040** (Next.js, runtime at `/api/copilotkit`), Python agents (FastAPI + uvicorn via `uv`): **8040** quickstart (`main.py`), **8041** interrupt, **8042** shared state, **8043** sub-agents, **8044** tool rendering, **8045** state rendering. Never 3000 / 8000; the frontend reaches the agent through the doc's own `AGENT_URL`.
-- Antigravity-vue now runs its own copy of the quickstart agent (8141) and no longer needs this repo.
-- Keys: `backend/.env` and `reference/starter/.env` (`GEMINI_API_KEY`; the SDK ignores `GOOGLE_API_KEY`), `frontend/.env.local` (`AGENT_URL`). Names in [.env.example](.env.example). Never print or commit them.
-- The doc's `.env` is never loaded by the backend (FINDINGS #1), so `start-all.sh` passes it with `uv run --env-file .env`. That is a HARNESS workaround; the finding stands.
-- `reference/` is upstream code, read-only, never edited: `reference/starter/` is the CopilotKit <> Google Antigravity starter template (Next.js + Python agent), kept to compare against the doc; `reference/showcase/` is the CopilotKit showcase source, used to confirm what a page leaves out.
-- The Next dev overlay error from `Date.now()` in `CopilotKitProvider` (FINDINGS #4) is a doc finding. Never hide it.
-- **The 2026-11-04 clips must be re-recorded**: `autorecorder/actions/antigravity.actions.ts` (`FINDING_NOTES` / `writeFinding`) draws red outlines and captions on the page, which REVIEW.md treats as `rerecord`. Use the LangGraph-style evidence step (drag-select + Notepad, `actions/doc-evidence.ts`). `Antigravity-reupload/` holds local re-takes (not committed).
-- Findings from the 2026-11-04 assignment were logged directly (one-off exception, QA-RULES section 6). New findings are approved by the owner locally.
-- Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `record:list`, `doctor`). `autorecorder/core/` is frozen, see `autorecorder/CLAUDE.md`. Clips go to `autorecorder/videos/` (not committed).
-- Report rows use the team doc's older Antigravity `status` style (`assignment.json` `report.style`), not REPORT.md's `team` style, until the owner switches it.
+- GitHub: `MMMustafakamran/heap-ntg1` (branch `main`), peer `copilotkit-antigravity-react`.
+- Ports (never 3000 / 8000):
+  - **3040**: frontend (Next.js; runtime at /api/copilotkit)
+  - **8040**: quickstart agent (main.py)
+  - **8041**: experimental_interrupt agent
+  - **8042**: shared-state agent
+  - **8043**: sub-agents supervisor
+  - **8044**: tool-rendering agent
+  - **8045**: state-rendering agent
+  - **8049**: Gemini key/model pool
+  - **8060**: declarative gen-UI agents (r5_main.py)
+  - **8061**: tool-based + app-context agents (r6_main.py)
+- Keys: `GEMINI_API_KEY`, `GEMINI_POOL_KEYS`, `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
+- Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
+- `assignment.json` is the single record per page: status, findings, clip and Loom link, and for a finding clip its doc evidence, Notepad note and level (`finding`).

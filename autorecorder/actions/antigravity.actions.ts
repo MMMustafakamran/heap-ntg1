@@ -2,176 +2,43 @@ import { type Page } from 'playwright';
 import { type PageActionHandler, type PageRecordConfig, type ActionContext } from '../core/types';
 import { sendPrompt, waitForAgentResponseCompletion, AgentSilentError } from '../core/actions';
 import { sleep } from '../core/overlays/cursor';
-import { glideClick, glideTo } from './glide-click';
+import { glideClick, glideTo } from '../core/glide-click';
 import { runStandardAction } from '../core/actions';
-import { type DocEvidence, showFinding } from './doc-evidence';
 import { checkpoint, mark, probeText } from '../core/timeline';
 import { registerDocEvidence } from '../core/doc-evidence';
+import { loadFindings } from '../core/findings';
+import { closeNotepad, openNotepad, typeInNotepad } from '../core/overlays/notepad';
+import { humanizeNote } from '../core/overlays/note-style';
+import { voiceGate } from '../core/voice';
 import { waitForUiOrRunEnd } from '../core/run-watch';
 
 /**
  * Finding clips: back to the doc, drag-select each cited text like a person, then the finding
  * typed into Notepad in casual words (REPOS.md Rule 6). No boxes or labels drawn on the page.
+ * Notes, doc evidence and level-2 pages live on each page's `finding` in assignment.json.
  */
-export const FINDING_NOTES: Record<string, string> = {
-  'threads-drawer': [
-    "page says select new conversation then select the first thread and the chat shows its history again",
-    "drawer lists the new thread and new conversation clears the chat,but clicking the thread back the chat just stays empty",
-    "no history replays,the headless threads page replays the same thread on the same runtime fine",
-    "page shows no runtime code at all,only a signup link,so i used the headless page server.ts with intelligence",
-  ].join('\n'),
-  components: [
-    "page says already have copilotkit running, do step 3 only, runtime needs no change",
-    "asked to compare starter team and enterprise plans, no standardui component renders, just text",
-    "the only setup on the page is a tanstack openai builtinagent, not antigravity",
-    "so with the existing antigravity agent, do step 3 only, nothing renders",
-  ].join('\n'),
-  'clf-reasoning-messages': [
-    "page says reasoning models emit reasoning tokens and copilotkit shows them in the chat",
-    "ran it, the reasoning doesnt show up the way the page says",
-    "backend reasoning.py takes reasoning_model and builds from agents._common",
-    "that module isnt published anywhere so u dont know which model to use",
-  ].join('\n'),
-  reasoning: [
-    "reasoning page says the agents thinking shows up as a reasoning block",
-    "with the antigravity agent the chat replies in plain text, no reasoning block renders",
-    "usereasoningcustomsuggestions is imported but never defined, only the default hook is shown",
-    "backend reasoning.py needs reasoning_model from agents._common, not published",
-  ].join('\n'),
-  'a2ui': [
-    "a2ui page says the frontend renders the agents schema as cards rows columns badges",
-    "asked for a sales kpi dashboard, the a2ui surface never renders",
-    "run hits an a2ui render error, sometimes the agent just answers in text,changes run to run",
-    "page sends u to dynamic schema for the catalog and agent and that setup doesnt render either",
-  ].join('\n'),
-  'a2ui-styling': [
-    "styling page says a2ui surfaces get themed with the css vars",
-    "asked for a united flight sfo to jfk, a card shows but its empty",
-    "no airline no airports no price,only the title and book button so theres nothing styled to see",
-    "same fixed schema setup the page builds on,data never gets bound",
-  ].join('\n'),
-  'a2ui-advanced': [
-    "advanced page says a secondary llm builds the ui and ur progress component shows meanwhile",
-    "asked for a sales kpi dashboard, no dashboard shows",
-    "chat shows a2ui render error cannot read properties of undefined reading map",
-    "same dynamic schema setup the page builds on,it breaks the same way",
-  ].join('\n'),
-  'a2ui-dynamic-schema': [
-    "dynamic schema page says thats all the default path needs",
-    "asked for a sales kpi dashboard, no dashboard shows and the chat shows an a2ui render error",
-    "the error says cannot read properties of undefined reading map",
-    "my code is exactly like the page so the doc setup itself breaks",
-  ].join('\n'),
-  'a2ui-fixed-schema': [
-    "fixed schema page says bound props are resolved against the data model",
-    "asked for a united flight sfo to jfk, the card shows up but its empty",
-    "no airline, no airports, no price, only the flight details title and the book button",
-    "so the data never gets bound to the card",
-  ].join('\n'),
-  'gui-surfaces': [
-    "surfaces page says the agent fills the featured products row",
-    "agent calls render_ui but nothing renders, not in the page target and not in the chat",
-    "console says no renderer is registered for render_ui",
-    "page imports ./catalog shopui but never shows it, i copied it from the catalogs page",
-  ].join('\n'),
-  'gui-catalogs': [
-    "catalogs page says pass ur catalog and the agent renders those components",
-    "asked for 2 running shoes as product cards, the reply just stays empty",
-    "with the existing antigravity agent no catalog component renders",
-    "the page has no antigravity agent setup at all, same as the components and surfaces page",
-  ].join('\n'),
-  'gui-standard-catalog': [
-    "standard catalog page says standardui gives u ready made components",
-    "asked to compare starter team and enterprise in a table, the reply is just text",
-    "no standard component renders, and the page never names the antigravity agent",
-    "i added the agent id myself to get this far",
-  ].join('\n'),
-  'gui-state-and-actions': [
-    "state and actions page says u get a product card with cart state and add to cart",
-    "asked for the trail runner card, no card ever shows up, the reply is empty or the run fails",
-    "so the cart and the action cant be tried at all",
-    "page has no antigravity agent setup, same as components and surfaces, so nothing renders",
-  ].join('\n'),
-  'gui-theming': [
-    "theming page says these a2ui colors style the generated ui",
-    "asked for a card with a subscribe button, the reply is empty and nothing renders",
-    "render_ui has no renderer so the theme never shows up on anything",
-    "the page never names the antigravity agent either",
-  ].join('\n'),
-  'gui-transports': [
-    "transports page says ur agent must use the tools and context of the run",
-    "asked for the plans table, no generated ui shows up, just plain text or a failed run",
-    "the only setup given is for langgraph with copilotkitmiddleware, nothing for an antigravity agent",
-    "so the antigravity side is missing and no ui gets streamed",
-  ].join('\n'),
-  'gui-markdown-mode': [
-    "markdown mode page says any other agent just needs the context in its system prompt",
-    "asked for a seat estimator with a slider, no a2ui block shows up, the reply is empty or text, and once it wrote html files",
-    "the page doesnt say how to put the context into an antigravity agent",
-    "so the markdown mode step cant be followed as written",
-  ].join('\n'),
-  'gui-from-a2ui': [
-    "adopt from a2ui page says the airport and arrow components render in the chat",
-    "asked for my flight sfo to jfk, the reply is empty or the run fails, no airport or arrow ui shows",
-    "render_ui gives nothing on antigravity, same as the components and surfaces page",
-  ].join('\n'),
-};
+export const { FINDING_NOTES, FINDING_EVIDENCE, KNOWN_ISSUE } = loadFindings();
 
-export const FINDING_EVIDENCE: Record<string, DocEvidence[]> = {
-  'threads-drawer': [
-    { text: 'Select "New Conversation", then select the first thread. The chat', caption: 'Reopening the thread replays nothing (FINDINGS.md #103)' },
-  ],
-  components: [
-    { text: 'Already have CopilotKit running? Do step 3 only.', caption: 'Step 3 alone renders no component on Antigravity (FINDINGS.md #42)' },
-  ],
-  'clf-reasoning-messages': [
-    { text: 'Some models (like gpt-6-luna) emit reasoning tokens', caption: 'Promises reasoning; the Code tab backend needs the unpublished agents._common.REASONING_MODEL (FINDINGS.md #61)' },
-    { text: 'const AGENT_ID = "reasoning-default";', caption: 'Agent backed by reasoning.py, which needs agents._common' },
-  ],
-  reasoning: [
-    { text: 'useReasoningCustomSuggestions();', caption: 'Never defined: the only suggestions.ts shown defines the default hook (FINDINGS.md #64)' },
-    { text: 'const AGENT_ID = "reasoning-custom";', caption: 'Backed by reasoning.py, which needs the unpublished agents._common.REASONING_MODEL' },
-  ],
-  'a2ui': [
-    { text: 'renders that schema as cards, rows, columns, badges', caption: 'The A2UI surface fails to render (FINDINGS.md #103)' },
-  ],
-  'a2ui-styling': [
-    { text: 'A2UI surfaces support theming through CSS custom properties', caption: 'Flight card renders empty, nothing to theme (FINDINGS.md #104)' },
-  ],
-  'a2ui-advanced': [
-    { text: 'a secondary LLM generates the UI schema and data', caption: 'A2UI render error reading map, no dashboard (FINDINGS.md #105)' },
-  ],
-  'a2ui-dynamic-schema': [
-    { text: 'That is all the default path needs.', caption: 'Wired as shown; A2UI render error instead of a dashboard (FINDINGS.md #72)' },
-  ],
-  'a2ui-fixed-schema': [
-    { text: 'binder resolves each path before your renderer runs', caption: 'Card renders but no bound value shows (FINDINGS.md #73)' },
-  ],
-  'gui-surfaces': [{ text: "fallback={<ProductRow products={products} />}", caption: 'render_ui has no renderer (FINDINGS.md #87)' }],
-  'gui-catalogs': [{ text: "generativeUI={{ ui: shopUI }}", caption: 'no Antigravity agent setup on the page (FINDINGS.md #89)' }],
-  'gui-standard-catalog': [{ text: "generativeUI={{ ui: standardUI }}", caption: 'render_ui has no renderer (FINDINGS.md #90)' }],
-  'gui-state-and-actions': [{ text: "state: { cart: cartSchema },", caption: 'render_ui has no renderer (FINDINGS.md #91)' }],
-  'gui-theming': [{ text: "\"--a2ui-color-accent\": \"#d97706\",", caption: 'render_ui has no renderer (FINDINGS.md #94)' }],
-  'gui-transports': [{ text: "For a LangGraph Python agent, add CopilotKitMiddleware.", caption: 'render_ui has no renderer (FINDINGS.md #95)' }],
-  'gui-markdown-mode': [{ text: "Any other agent needs one thing: put the run's context entries into its system prompt.", caption: 'render_ui has no renderer (FINDINGS.md #97)' }],
-  'gui-from-a2ui': [{ text: "generativeUI={{ ui: appUI }}", caption: 'render_ui gives nothing on Antigravity (FINDINGS.md #99)' }],
-};
-
-/**
- * Level 2 pages (QA-RULES §8a): already reported in the team doc and failing the same way.
- * Short clip: the take ends after the demo (no doc highlight, no Notepad); the voice-over says it.
- */
-export const KNOWN_ISSUE = new Set<string>([]);
-
-// Doc step highlight (core/doc-evidence): runs before the IDE, not after the demo. Must come after
-// KNOWN_ISSUE (const), hence here.
+// Doc step highlight (core/doc-evidence): runs before the IDE, not after the demo.
 registerDocEvidence(FINDING_EVIDENCE, { skip: KNOWN_ISSUE });
+
+const TYPING = { charDelayMs: 34, jitter: 0.65, thinkChance: 0.05 };
+
+/** Paste the page's finding into Notepad and hold it until the Notepad voice-over ends. */
+async function writeFindingNote(page: Page, note: string, fileName: string): Promise<void> {
+  await voiceGate('notepad');
+  mark('notepad');
+  await openNotepad(page, fileName);
+  await typeInNotepad(page, humanizeNote(note), TYPING);
+  await closeNotepad(page, 4000);
+  mark('notepad-closed');
+}
 
 /** Type a page's finding into Notepad at the end of its take, after showing it on the doc. */
 export async function writeFinding(page: Page, id: string, config?: PageRecordConfig): Promise<void> {
   if (!FINDING_NOTES[id] || !config) return;
   if (KNOWN_ISSUE.has(id)) return;
-  await showFinding(page, config, FINDING_EVIDENCE[id], FINDING_NOTES[id]);
+  await writeFindingNote(page, FINDING_NOTES[id], `finding-${config.id}.txt`);
 }
 
 /** The standard prompt-and-reply take, then the finding in Notepad. */
