@@ -116,7 +116,7 @@ debugging question:
 | Question                                                    | Open                                                                | Related guide                                               |
 | ----------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------- |
 | Which agent ran, and what did it do?                        | **Agent**                                                           | [Agent configuration](/google-antigravity/agent-config)                        |
-| Which events crossed the AG-UI connection?                  | **AG-UI Events**                                                    | [AG-UI protocol](/agentic-protocols/ag-ui)                  |
+| Which events crossed the AG-UI connection?                  | **AG-UI Events**                                                    | [AG-UI protocol](/google-antigravity/agentic-protocols/ag-ui)                  |
 | Which browser-side tools are registered?                    | **Frontend Tools**                                                  | [Frontend Tools](/google-antigravity/frontend-tools)                           |
 | What readable or document context was shared?               | **Context**                                                         | [Agent read-only context](/google-antigravity/shared-state/agent-readonly)     |
 | Which components can the agent render, and what did it see? | **Generative UI**                                                   | [Components and surfaces](/google-antigravity/generative-ui/components)        |
