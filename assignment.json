@@ -1559,6 +1559,12 @@
      "filmed": "2026-11-24"
     }
    ],
+   "unpredictable": [
+    {
+     "date": "2026-11-29",
+     "result": "CI probe 46285740985 (main): 0/2, no MCP App iframe, on screen AntigravityExecutionError: Failed to fetch document content at ui://excalidraw/mcp-app.html. CI probe 46285737885 (v2): 1/1 pass. CI film 46289256206 (v2): take passed. Same versions, the only drift was an added optional Display modes section."
+    }
+   ],
    "review": {
     "verdict": null,
     "approvedAt": null,
