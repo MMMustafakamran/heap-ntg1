@@ -1,31 +1,41 @@
 {
  "clip": "ANTIGRAVITY-react-43-A2UIFixedSchema",
- "finding": "antigravity-react 73",
- "level": 1,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the Fixed Schema page for Google Antigravity, and I'm reporting a problem on this page."
+   "text": "Here's Fixed Schema, for Antigravity on React, and I'm reporting a problem."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, it says the bound props get resolved against the data model, but they don't."
+   "text": "It says the binder resolves each path before your renderer runs."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "Ok, here's the project, the page's code as is."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. I asked for a flight, it should show a filled flight card, but uh, the card is empty."
+   "text": "Let's run it then."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking for a flight from San Francisco to New York."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, it's working."
+  },
+  {
+   "at": "result",
+   "text": "The flight card does show up, but it's empty, no airline, no airports, no price."
   },
   {
    "at": "notepad",
-   "text": "So basically, the card shows up, but there's no airline, no airports and no price, just the title and the book button."
+   "text": "So the bound values should fill the card, they never do, you only get the title and the book button."
   },
   {
    "at": "+",
-   "text": "So yeah, this one's broken, kindly look into it."
+   "text": "That's the one, could you have a look?"
   }
  ],
  "page": "a2ui-fixed-schema"

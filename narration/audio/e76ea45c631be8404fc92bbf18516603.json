@@ -1,0 +1,9 @@
+{
+ "text": "So the theme can't show up anywhere, because the generated UI never renders, and the page never names the agent to use.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 8.731,
+ "file": "e76ea45c631be8404fc92bbf18516603.mp3",
+ "clip": "ANTIGRAVITY-react-32-Theming",
+ "at": "notepad"
+}

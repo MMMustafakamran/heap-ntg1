@@ -1,31 +1,41 @@
 {
  "clip": "ANTIGRAVITY-react-34-MarkdownMode",
- "finding": "antigravity-react 97",
- "level": 1,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the Markdown mode page for Google Antigravity, and I'm reporting a problem on this page."
+   "text": "So I'm on Markdown mode, Google Antigravity for React, and there's an issue here."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, it says any other agent just needs the context in its prompt, uh, but not how for Antigravity."
+   "text": "It says any other agent just needs the context in its system prompt, but uh, never how you'd do that for Antigravity."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "Here's my app, page code dropped straight in."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. I asked for a seat estimator, it should show the UI, but umm, the reply is empty or just text."
+   "text": "Alright, let's run this one."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking for a seat estimator with a slider."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, give it a second."
+  },
+  {
+   "at": "result",
+   "text": "And there's no UI block, the estimator never shows up."
   },
   {
    "at": "notepad",
-   "text": "So basically, markdown mode should render a UI block, nothing shows, and the page never says how to give the context to an Antigravity agent."
+   "text": "So markdown mode should render a small UI in the chat, nothing renders, and the page skips how to pass the context to an Antigravity agent."
   },
   {
    "at": "+",
-   "text": "Ok so that's the problem, kindly get it fixed."
+   "text": "So that one's worth fixing."
   }
  ],
  "page": "gui-markdown-mode"

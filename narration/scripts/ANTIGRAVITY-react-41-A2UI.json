@@ -1,35 +1,45 @@
 {
  "clip": "ANTIGRAVITY-react-41-A2UI",
- "finding": "antigravity-react 103",
- "level": 1,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the A2UI page for Google Antigravity, and I'm reporting a problem on this page."
+   "text": "Ok so, the A2UI overview page for Google Antigravity on React, and there's a problem on it."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, it says the frontend renders the agent's schema as cards and rows, but nothing renders."
+   "text": "It says the frontend renders the agent's schema as cards, rows and badges."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "This is the app, code from the doc in place."
   },
   {
    "at": "added",
-   "text": "This part, the catalog import, wasn't on the page, so I took the catalog from the Dynamic Schema page."
+   "text": "This catalog import isn't explained here, I pulled it from the Dynamic Schema page."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. I asked for a sales dashboard, it should render as an A2UI surface, but uh, the surface fails with a render error."
+   "text": "Let's give it a run."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking for a little sales dashboard."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, it's building something."
+  },
+  {
+   "at": "result",
+   "text": "And no dashboard ever shows up in the chat."
   },
   {
    "at": "notepad",
-   "text": "So basically, the A2UI surface never renders, the run hits a render error, and the agent might just answer in text. And the catalog and agent come from the Dynamic Schema page, which breaks too."
+   "text": "So the schema should come out as a dashboard, it never renders, and the setup it sends you to on the Dynamic Schema page breaks too."
   },
   {
    "at": "+",
-   "text": "Alright, that's the issue, kindly sort it out."
+   "text": "So yeah, umm, needs a look."
   }
  ],
  "page": "a2ui"

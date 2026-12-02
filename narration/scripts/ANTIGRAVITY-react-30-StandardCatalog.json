@@ -1,31 +1,41 @@
 {
  "clip": "ANTIGRAVITY-react-30-StandardCatalog",
- "finding": "antigravity-react 90",
- "level": 1,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the Standard catalog page for Google Antigravity, and I'm reporting a problem on this page."
+   "text": "So this is the Standard catalog page, Google Antigravity with React, and I'm flagging a problem on it."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, uh, the standard catalog is passed in here, but no standard component ever renders."
+   "text": "Here the standard catalog gets plugged in, which should give you ready made components."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "Ok, my app, uh, with the page's code copied over."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. I asked for the plans in a table, it should render a table component, but umm, the reply is just text."
+   "text": "Ok, let's see it running."
+  },
+  {
+   "at": "action",
+   "text": "I'll ask it for a comparison table of the plans."
+  },
+  {
+   "at": "sent",
+   "text": "Right, it's on it."
+  },
+  {
+   "at": "result",
+   "text": "But no table component, umm, it's all plain text."
   },
   {
    "at": "notepad",
-   "text": "So basically, the standard components should show up, but no standard catalog component renders, the reply is text only, and the page never names the agent."
+   "text": "So those ready made components never show, the reply is just text, and the page doesn't even say which agent to point it at."
   },
   {
    "at": "+",
-   "text": "That's what's breaking here, kindly have it fixed."
+   "text": "Worth checking this one."
   }
  ],
  "page": "gui-standard-catalog"

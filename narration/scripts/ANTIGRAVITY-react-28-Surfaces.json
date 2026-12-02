@@ -1,35 +1,57 @@
 {
  "clip": "ANTIGRAVITY-react-28-Surfaces",
- "finding": "antigravity-react 87",
- "level": 1,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the Surfaces page for Google Antigravity, and I'm reporting a problem on this page."
+   "text": "This is the Surfaces page, Antigravity on React, and umm, there's a problem I want to show."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, the agent is supposed to fill this surface, but on Antigravity it never does."
+   "text": "The agent is supposed to fill this featured row with its own UI."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "My project's here, with the page's code as written."
   },
   {
-   "at": "+",
-   "text": "This part wasn't on the page, the shop catalog and the product row stand-ins, so I added them myself."
+   "at": "added",
+   "text": "This product type isn't on the page, so I added it."
+  },
+  {
+   "at": "added#2",
+   "text": "Same for this product row component, it's just a stand-in."
+  },
+  {
+   "at": "added#3",
+   "text": "And these few sample products, also mine."
+  },
+  {
+   "at": "added#4",
+   "text": "Plus the catalog file, the page imports it but never shows it, so I copied it from the Catalogs page."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The featured row should get filled by the agent, but uh, it just keeps the stand-in items, and the run fails with an agent run failed error."
+   "text": "Ok, starting it up."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking for a couple of cheap running shoes in the featured row."
+  },
+  {
+   "at": "sent",
+   "text": "Alright, let's see what it does."
+  },
+  {
+   "at": "result",
+   "text": "Yeah, the row never changes, it keeps the placeholder items and the agent never fills it."
   },
   {
    "at": "notepad",
-   "text": "So basically, the agent never renders into the surface, the run just errors out, and the catalog file was never on the page either."
+   "text": "So the agent should render into this surface, it never does, and the catalog it needs was never on the page."
   },
   {
    "at": "+",
-   "text": "That's it for this one, kindly look into this issue."
+   "text": "So, umm, that one needs a fix."
   }
  ],
  "page": "gui-surfaces"

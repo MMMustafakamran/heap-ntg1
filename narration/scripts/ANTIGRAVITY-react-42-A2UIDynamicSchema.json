@@ -1,31 +1,41 @@
 {
  "clip": "ANTIGRAVITY-react-42-A2UIDynamicSchema",
- "finding": "antigravity-react 72",
- "level": 1,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the Dynamic Schema page for Google Antigravity, and I'm reporting a problem on this page."
+   "text": "Now the Dynamic Schema page, Google Antigravity on React, and it isn't working."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, the page says that's all the default path needs, but it's not working."
+   "text": "It says that's all the default path needs, so I followed exactly that."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "My project here, it's wired just like the page."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. I asked for a sales dashboard, it should render one, but uh, it shows an A2UI render error."
+   "text": "Ok, let's start it."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking for a quick sales dashboard."
+  },
+  {
+   "at": "sent",
+   "text": "Alright, it's on it."
+  },
+  {
+   "at": "result",
+   "text": "No dashboard, uh, the chat shows a render error instead."
   },
   {
    "at": "notepad",
-   "text": "So basically, everything is wired exactly like the page, and instead of a dashboard you get cannot read properties of undefined, reading map."
+   "text": "So with everything set up like the page says, you get an error in place of the dashboard, so the default path itself is broken."
   },
   {
    "at": "+",
-   "text": "So please have a look at this one and fix it."
+   "text": "Please have someone check it."
   }
  ],
  "page": "a2ui-dynamic-schema"

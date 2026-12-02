@@ -3,31 +3,39 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the Components and surfaces page for Google Antigravity, and I'm reporting a problem on this page."
+   "text": "Ok, I'm on Components and surfaces for Google Antigravity in React, reporting an issue with this one."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, it says do step three only, and the runtime needs no change, but that's not enough for Antigravity."
+   "text": "It says if you already have CopilotKit running, just do step three, umm, but for Antigravity that's not enough."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
-  },
-  {
-   "at": "+",
-   "text": "One thing wasn't on the page, which agent to use, so I added the Antigravity agent id myself."
+   "text": "So here's the app, uh, I just dropped the doc's code in."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. I asked it to compare the plans in a table, it should render a component, but uh, I only get plain text."
+   "text": "Let's try it out."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking it to compare the plans in a table."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, it's working on that."
+  },
+  {
+   "at": "result",
+   "text": "And there's no component, the answer only comes back as text."
   },
   {
    "at": "notepad",
-   "text": "So basically, step three alone should give you generated UI, but nothing renders, and the walkthrough here is for a different agent, not Antigravity."
+   "text": "So the step three shortcut should give you generated UI, it doesn't, and the only full setup here is for a different kind of agent."
   },
   {
    "at": "+",
-   "text": "So this needs a fix, kindly check it."
+   "text": "That's the one, worth a look when someone gets a chance."
   }
  ],
  "page": "generative-ui-components"

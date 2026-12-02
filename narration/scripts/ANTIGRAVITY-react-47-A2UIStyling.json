@@ -1,35 +1,49 @@
 {
  "clip": "ANTIGRAVITY-react-47-A2UIStyling",
- "finding": "antigravity-react 104",
- "level": 1,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the A2UI Styling page for Google Antigravity, and I'm reporting a problem on this page."
+   "text": "Ok, A2UI Styling for Google Antigravity on React, umm, I've got an issue on this one."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, it says A2UI surfaces get themed with these CSS variables, but the surface has nothing in it."
+   "text": "It says A2UI surfaces can be themed with these CSS variables."
   },
   {
    "at": "ide",
-   "text": "This is my project, the CSS and the layout import are straight from the doc."
+   "text": "So, my app, the CSS and layout straight from the page."
   },
   {
-   "at": "+",
-   "text": "This part wasn't on the page, a surface to style, so I used the flight card from the Fixed Schema page."
+   "at": "added",
+   "text": "The page has no surface of its own, so I brought in the flight catalog from Fixed Schema."
+  },
+  {
+   "at": "added#2",
+   "text": "And the chat from there too."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. I asked for a flight, it should show a styled flight card, but the card is empty."
+   "text": "Alright, running it."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking for a flight so there's a card to style."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, let's see."
+  },
+  {
+   "at": "result",
+   "text": "The card appears, but it's blank inside, so there's really nothing styled to see."
   },
   {
    "at": "notepad",
-   "text": "So basically, there's no airline, no airports and no price, just the title and the book button, so uh, there's nothing styled to see."
+   "text": "So the styling has nothing to show, because the card it builds on never gets its data, same as the Fixed Schema page."
   },
   {
    "at": "+",
-   "text": "So umm, this one needs fixing, please look into it."
+   "text": "So, umm, worth a look when you get a chance."
   }
  ],
  "page": "a2ui-styling"

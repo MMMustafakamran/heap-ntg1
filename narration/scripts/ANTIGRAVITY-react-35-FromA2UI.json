@@ -1,35 +1,45 @@
 {
  "clip": "ANTIGRAVITY-react-35-FromA2UI",
- "finding": "antigravity-react 99",
- "level": 1,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the Adopt from A2UI page for Google Antigravity, and I'm reporting a problem on this page."
+   "text": "This is Adopt from A2UI, Antigravity on React, and I've hit a problem with it."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, the airport and arrow catalog is passed in here, but it never renders."
+   "text": "This passes in the airport and arrow components, which should show in the chat."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "Ok, my project, with what the page gives."
   },
   {
-   "at": "+",
-   "text": "These parts weren't on the page, the zod import, the airport and arrow renderers and the agent id, so I added them myself."
+   "at": "added",
+   "text": "The airport and arrow renderers aren't on the page, so these are simple stand-ins I wrote."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. I asked for my flight, it should show the airport and arrow UI, but uh, the reply is empty or the run fails."
+   "text": "Let's kick it off."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking it to show my flight with the airport and arrow pieces."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, it's running."
+  },
+  {
+   "at": "result",
+   "text": "Uh, none of that UI appears, no airports, no arrow."
   },
   {
    "at": "notepad",
-   "text": "So basically, the custom components should show, nothing renders, and the page even leaves out an import."
+   "text": "So the custom components should render, nothing does, and the page even leaves out an import you need."
   },
   {
    "at": "+",
-   "text": "So yeah, that's the issue, please fix it."
+   "text": "Could you take a look at this?"
   }
  ],
  "page": "gui-from-a2ui"

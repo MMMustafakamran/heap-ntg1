@@ -1,0 +1,9 @@
+{
+ "text": "I'm asking for a flight from San Francisco to New York.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 3.669,
+ "file": "21bab22aa37614375ca69e08e2710cce.mp3",
+ "clip": "ANTIGRAVITY-react-43-A2UIFixedSchema",
+ "at": "action"
+}

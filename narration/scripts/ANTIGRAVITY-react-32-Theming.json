@@ -1,31 +1,41 @@
 {
  "clip": "ANTIGRAVITY-react-32-Theming",
- "finding": "antigravity-react 94",
- "level": 1,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the Theming page for Google Antigravity, and I'm reporting a problem on this page."
+   "text": "Ok, the Theming page for Google Antigravity in React, I'm reporting a problem with it."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, the theme colors are set here, uh, but nothing ever renders to show them."
+   "text": "These colors should style whatever UI the agent generates."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "This is my project, uh, the theme code is just as the page has it."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. I asked for a card with a subscribe button, it should show a themed card, but umm, the reply is empty."
+   "text": "Let's see what happens."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking for a card with a subscribe button."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, let it think."
+  },
+  {
+   "at": "result",
+   "text": "And nothing renders at all, so there's no themed card to look at."
   },
   {
    "at": "notepad",
-   "text": "So basically, the theme should show on the generated UI, but nothing renders at all, so you can't see the theme."
+   "text": "So the theme can't show up anywhere, because the generated UI never renders, and the page never names the agent to use."
   },
   {
    "at": "+",
-   "text": "Alright, that's the issue, kindly sort it out."
+   "text": "That's it for this page, it needs a fix."
   }
  ],
  "page": "gui-theming"

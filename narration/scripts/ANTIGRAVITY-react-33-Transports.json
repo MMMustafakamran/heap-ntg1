@@ -1,31 +1,41 @@
 {
  "clip": "ANTIGRAVITY-react-33-Transports",
- "finding": "antigravity-react 95",
- "level": 1,
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the Transports page for Google Antigravity, and I'm reporting a problem on this page."
+   "text": "Here's the Transports page, Google Antigravity on React, and umm, it doesn't work as written."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, the only agent setup here is for LangGraph, nothing for Antigravity."
+   "text": "The only agent setup here is for LangGraph, there's nothing for Antigravity."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "Over in my project, I've got the page's code pasted in."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. I asked for the plans table, it should render generated UI, but uh, I get plain text or a failed run."
+   "text": "Ok, running it now."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking for the plans laid out in a table."
+  },
+  {
+   "at": "sent",
+   "text": "It's working, ok."
+  },
+  {
+   "at": "result",
+   "text": "No generated UI comes through, it's text at best."
   },
   {
    "at": "notepad",
-   "text": "So basically, the transport should carry the UI, but no UI ever shows up, because the page only explains the LangGraph setup."
+   "text": "The page says your agent has to use the run's tools and context, but only explains that for LangGraph, so on Antigravity no UI gets streamed."
   },
   {
    "at": "+",
-   "text": "So yeah, kindly check this and fix it."
+   "text": "Anyway, umm, please have a look."
   }
  ],
  "page": "gui-transports"
