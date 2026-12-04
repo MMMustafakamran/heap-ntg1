@@ -132,6 +132,14 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 
 ## 2026-11-29 (generative-ui/mcp-apps, inspector, telemetry)
 
+## 2026-12-04 (generative-ui/a2ui, generative-ui/a2ui/dynamic-schema, generative-ui/components, generative-ui/components/markdown-mode, generative-ui/components/transports)
+
+- generative-ui/components/markdown-mode: LOW prose (+2 / -2)
+- generative-ui/a2ui: LOW prose (+1 / -1)
+- generative-ui/components: LOW prose (+1 / -1)
+- generative-ui/a2ui/dynamic-schema: LOW prose (+1 / -1)
+- generative-ui/components/transports: LOW prose (+1 / -1)
+
 - telemetry: MEDIUM structure (+18 / -0)
 - generative-ui/mcp-apps: HIGH code, structure (+43 / -0)
 - inspector: LOW prose (+1 / -1)

@@ -7,31 +7,19 @@
   },
   {
    "at": "evidence",
-   "text": "It says if you already have CopilotKit running, just do step three, umm, but for Antigravity that's not enough."
+   "text": "It says if you already have CopilotKit running, just do step three, but that step only covers the built-in agent and LangChain, nothing for Antigravity."
   },
   {
-   "at": "ide",
-   "text": "So here's the app, uh, I just dropped the doc's code in."
+   "at": "evidence#2",
+   "text": "And the one full setup here is a built-in agent on an OpenAI model, umm, not an Antigravity agent."
   },
   {
-   "at": "demo",
-   "text": "Let's try it out."
-  },
-  {
-   "at": "action",
-   "text": "I'm asking it to compare the plans in a table."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, it's working on that."
-  },
-  {
-   "at": "result",
-   "text": "And there's no component, the answer only comes back as text."
+   "at": "+",
+   "text": "So there's no way to get components rendering on Antigravity from what this page gives you."
   },
   {
    "at": "notepad",
-   "text": "So the step three shortcut should give you generated UI, it doesn't, and the only full setup here is for a different kind of agent."
+   "text": "Basically the page never shows the Antigravity side, only a different kind of agent."
   },
   {
    "at": "+",

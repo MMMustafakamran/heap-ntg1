@@ -55,8 +55,8 @@ Stack: `@copilotkit/react-core`/`runtime` 1.90.2 (npm latest, CI 2026-11-29), `@
 - **Result:** empty reply, no component. Same on the doc's own runtime shape (re-checked 2026-11-12).
 
 ### [Transports](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/transports)
-**#95 No Antigravity agent setup on the page (only LangGraph `CopilotKitMiddleware`); with the Antigravity agent no UI renders.**
-- **Doc:** "Your agent must use the tools and the context entries of the run. The built-in agent does this. For a LangGraph Python agent, add CopilotKitMiddleware."
+**#95 No Antigravity agent setup on the page (only LangChain `CopilotKitMiddleware`); with the Antigravity agent no UI renders.**
+- **Doc:** "Your agent must use the tools and the context entries of the run. The built-in agent does this. For a LangChain Python agent, add CopilotKitMiddleware." (said "LangGraph" until 2026-12-04)
 - **Result:** with the Antigravity agent no generated UI ever shows up; the agent answers with a plain Markdown table (probes 2026-11-13) or the run fails with an "Agent run failed" toast (CI 2026-11-12). Same on the doc's own runtime shape (re-checked 2026-11-12).
 
 ### [Markdown mode](https://docs.copilotkit.ai/google-antigravity/generative-ui/components/markdown-mode)
@@ -142,8 +142,8 @@ Stack: `@copilotkit/react-core`/`runtime` 1.90.2 (npm latest, CI 2026-11-29), `@
 - #86 Governed Action Approval UI: generic page with no Antigravity-specific code (no Code tab).
 - #88 Surfaces: `Product`, `ProductRow` and `./catalog` are used but never shown.
 - #92 State and actions: the page shows two different `app/catalog.tsx` and never the combined file; `Cart` is never defined.
-- #96 Transports: only built-in / LangGraph Python agent guidance on an Antigravity page (see #95).
-- #98 Markdown mode: only built-in / LangGraph Python agent guidance (see #97).
+- #96 Transports: only built-in / LangChain Python agent guidance on an Antigravity page (see #95).
+- #98 Markdown mode: only built-in / LangChain Python agent guidance (see #97).
 - #100 Adopt from A2UI: `Airport` and `Arrow` React components are never shown (only the A2UI "Before" definitions).
 - #101 Components as Tools: Code tab `page.tsx` imports `PieChart`/`pieChartPropsSchema` from `./pie-chart` and `useSuggestions` from `./suggestions`; no tab shows either file (the tabs are `gen_ui_tool_based.py`, `page.tsx`, `bar-chart.tsx`, `route.ts`).
 - #102 [Components and surfaces](https://docs.copilotkit.ai/google-antigravity/generative-ui/components) (also Surfaces, Standard catalog, State and actions, Theming): the new React Native links go to `/google-antigravity/react-native`, a 404 (added 2026-11-12).

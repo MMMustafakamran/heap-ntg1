@@ -3,35 +3,23 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Next up, the Catalogs page for Google Antigravity on React, and it's broken for me."
+   "text": "Next up, the Catalogs page for Google Antigravity on React, and there's a gap on it."
   },
   {
    "at": "evidence",
-   "text": "The shop catalog gets passed in right here, uh, but nothing from it ever shows up."
+   "text": "It says the agent gets the component descriptions and schemas, uh, but there's no Antigravity agent setup anywhere on the page."
   },
   {
-   "at": "ide",
-   "text": "This is my project, code's straight from the page."
+   "at": "evidence#2",
+   "text": "All you get is the catalog handed to the provider here, which is just the frontend half."
   },
   {
-   "at": "demo",
-   "text": "Let's run it."
-  },
-  {
-   "at": "action",
-   "text": "I'm asking for a couple of running shoes as product cards."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, waiting on it."
-  },
-  {
-   "at": "result",
-   "text": "And no product cards, nothing from the catalog renders."
+   "at": "+",
+   "text": "So nothing on the agent side would ever render these components as written."
   },
   {
    "at": "notepad",
-   "text": "So the page says the agent renders your catalog components, but there's no Antigravity agent setup anywhere on it, and nothing shows."
+   "text": "Same story as Components and surfaces, the Antigravity setup is just missing."
   },
   {
    "at": "+",

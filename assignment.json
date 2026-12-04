@@ -847,14 +847,19 @@
     "evidence": [
      {
       "text": "Already have CopilotKit running? Do step 3 only.",
-      "caption": "Step 3 alone renders no component on Antigravity (FINDINGS.md #42)"
+      "caption": "Step 3 shortcut has guidance for built-in and LangChain agents only, nothing for Antigravity (FINDINGS.md #42)"
+     },
+     {
+      "text": "The agent is a built-in agent in factory mode",
+      "caption": "The only full setup is an OpenAI/TanStack BuiltInAgent, no Antigravity agent (FINDINGS.md #42)"
      }
     ],
     "note": [
      "page says already have copilotkit running, do step 3 only, runtime needs no change",
-     "asked to compare starter team and enterprise plans, no standardui component renders, just text",
-     "the only setup on the page is a tanstack openai builtinagent, not antigravity",
-     "so with the existing antigravity agent, do step 3 only, nothing renders"
+     "and then the agent renders components in the chat",
+     "but the only setup on the page is a tanstack openai builtinagent, not antigravity",
+     "step 3 only talks about the built in agent and langchain middleware,nothing for an antigravity agent",
+     "so u cant get components rendering on antigravity from this page"
     ]
    }
   },
@@ -942,15 +947,19 @@
     "level": 1,
     "evidence": [
      {
+      "text": "The agent gets the descriptions and the schemas.",
+      "caption": "Says the agent gets the catalog; the page never shows an Antigravity agent that does (FINDINGS.md #89)"
+     },
+     {
       "text": "generativeUI={{ ui: shopUI }}",
-      "caption": "no Antigravity agent setup on the page (FINDINGS.md #89)"
+      "caption": "Only the frontend provider; no Antigravity agent setup on the page (FINDINGS.md #89)"
      }
     ],
     "note": [
-     "catalogs page says pass ur catalog and the agent renders those components",
-     "asked for 2 running shoes as product cards, the reply just stays empty",
-     "with the existing antigravity agent no catalog component renders",
-     "the page has no antigravity agent setup at all, same as the components and surfaces page"
+     "catalogs page says pass ur catalog to the provider and the agent renders those components",
+     "it only shows the catalog and the provider line, all frontend",
+     "the page has no antigravity agent setup at all, same as the components and surfaces page",
+     "so theres nothing on the agent side to render the catalog"
     ]
    }
   },
@@ -1038,14 +1047,18 @@
     "evidence": [
      {
       "text": "state: { cart: cartSchema },",
-      "caption": "render_ui has no renderer (FINDINGS.md #91)"
+      "caption": "Cart state is frontend only; no Antigravity agent setup on the page (FINDINGS.md #91)"
+     },
+     {
+      "text": "Now the card shows live cart data, its button runs your code, and the form keeps the user's input.",
+      "caption": "Promises a working card; the agent side that renders it is never shown (FINDINGS.md #91)"
      }
     ],
     "note": [
-     "state and actions page says u get a product card with cart state and add to cart",
-     "asked for the trail runner card, no card ever shows up, the reply is empty or the run fails",
-     "so the cart and the action cant be tried at all",
-     "page has no antigravity agent setup, same as components and surfaces, so nothing renders"
+     "state and actions page says u get a product card with live cart state and an add to cart action",
+     "page only shows catalog pieces and frontend hooks,the cart type and store arent even defined",
+     "page has no antigravity agent setup, same as components and surfaces",
+     "so theres no agent to render the card and the cart and action cant be tried"
     ]
    }
   },
@@ -1110,7 +1123,7 @@
     96
    ],
    "notes": [
-    "Issue: only a LangGraph middleware setup; with Antigravity no generated UI shows."
+    "Issue: only a LangChain middleware setup; with Antigravity no generated UI shows."
    ],
    "block": null,
    "links": [
@@ -1132,14 +1145,14 @@
     "level": 1,
     "evidence": [
      {
-      "text": "For a LangGraph Python agent, add CopilotKitMiddleware.",
+      "text": "For a LangChain Python agent, add CopilotKitMiddleware.",
       "caption": "render_ui has no renderer (FINDINGS.md #95)"
      }
     ],
     "note": [
      "transports page says ur agent must use the tools and context of the run",
      "asked for the plans table, no generated ui shows up, just plain text or a failed run",
-     "the only setup given is for langgraph with copilotkitmiddleware, nothing for an antigravity agent",
+     "the only setup given is for langchain with copilotkitmiddleware, nothing for an antigravity agent",
      "so the antigravity side is missing and no ui gets streamed"
     ]
    }
