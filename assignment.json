@@ -877,7 +877,7 @@
     88
    ],
    "notes": [
-    "Issue: the agent never fills the featured row; the run fails with Agent run failed."
+    "Issue: the agent never fills the featured row; it stays unchanged whatever the agent answers."
    ],
    "block": null,
    "links": [
